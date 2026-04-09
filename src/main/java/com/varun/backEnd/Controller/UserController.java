@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/varun/users")
+@RequestMapping("/shawarma/users")
 public class UserController {
 
     @GetMapping("/{userId}/posts/{postId}")
@@ -24,7 +24,7 @@ public class UserController {
     // Spring only copy the data if the place holder in the api and the var name in params are same
     // To overcome that we can pass the name to var
 
-    @GetMapping({"/{userId}/orders","/varun/users/{userId}/orders/{orderId}"})
+    @GetMapping({"/{userId}/orders","/{userId}/orders/{orderId}"})
     public String SearchUserOrdersWithMultipleVariablePath(@PathVariable(name = "userId") Long userId,
                                                            @PathVariable(required = false) Long orderId){
         String response;
